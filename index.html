@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+
+        <div id="startPage" class="page animated-border">
+            <h1>Welcome to Rock Paper Scissors</h1>
+            <button id="startBtn">Start Game</button>
+        </div>
+
+        <div id="scorePage" class="page hidden animated-border">
+            <h2>Select Match Score</h2>
+            <div class="options">
+                <button data-score="1">1 / 1</button>
+                <button data-score="3">3 / 3</button>
+                <button data-score="5">5 / 5</button>
+            </div>
+        </div>
+
+        <div id="gamePage" class="page hidden animated-border">
+            <h1>Rock Paper Scissors</h1>
+            <p class="subtitle">Player v/s Computer</p>
+            <p class="instructions">Choose your move and see if you can beat the computer!</p>
+
+            <div class="game-area">
+                <div class="hands">
+                    <div id="playerHand">✊</div>
+                    <div id="computerHand">✊</div>
+                </div>
+            </div>
+
+            <div class="options">
+                <button data-choice="rock">✊ Rock</button>
+                <button data-choice="paper">✋ Paper</button>
+                <button data-choice="scissors">✌️ Scissors</button>
+            </div>
+
+            <p id="result"></p>
+
+            <div class="points">
+                <span>Won: <span id="won">0</span></span>
+                <span>Lost: <span id="lost">0</span></span>
+                <span>Draw: <span id="draw">0</span></span>
+            </div>
+
+            <button id="soundToggleBtn" class="sound-btn">🔊 Sound On</button>
+        </div>
+
+        <div id="gameOverPage" class="page hidden animated-border">
+            <h2 id="finalResult">Game Over!</h2>
+            <button id="restartBtn">Play Again</button>
+        </div>
+
+    </div>
+
+    <audio id="bgMusic" src="sounds/background-music.mp3" loop></audio>
+    <audio id="winSound" src="sounds/win-sound.mp3"></audio>
+    <audio id="loseSound" src="sounds/lose-sound.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+body {
+    background-color: #000000;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 450px;
+    margin: auto;
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+.animated-border {
+    position: relative;
+    padding: 20px;
+    border-radius: 12px;
+    background: #2a2a2a;
+    color: #fff;
+    overflow: hidden;
+    margin-bottom: 20px;
+    z-index: 1;
+}
+
+.animated-border::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 2px;
+    background: linear-gradient(90deg, white 0%, transparent 20%, transparent 80%, white 100%);
+    background-size: 400% 400%;
+    animation: borderMove 3s linear infinite;
+    border-radius: 12px;
+    z-index: -1; 
+}
+
+.animated-border::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    background: #2a2a2a;
+    border-radius: 10px;
+    z-index: 0; 
+}
+
+.animated-border > * {
+    position: relative;
+    z-index: 2; 
+}
+
+@keyframes borderMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.subtitle {
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+.game-area {
+    margin-top: 20px;
+}
+
+.hands {
+    display: flex;
+    justify-content: space-around;
+    font-size: 80px;
+    margin: 20px 0;
+}
+
+#playerHand {
+    transform: rotate(90deg);
+}
+
+#computerHand {
+    transform: rotate(-90deg);
+}
+
+.options button {
+    background: none;
+    color: #fff;
+    font-size: 18px;
+    font-family: 'Poppins', sans-serif;
+    border: 1px solid #fff;
+    padding: 15px 20px;
+    margin: 10px;
+    border-radius: 8px;
+    min-width: 120px; 
+    height: 55px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.options button:hover {
+    background: #444;
+}
+
+.points {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-around;
+    font-size: 16px;
+}
+
+#result {
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.shakePlayer {
+    animation: shakePlayer 0.8s linear;
+}
+
+.shakeComputer {
+    animation: shakeComputer 0.8s linear;
+}
+
+@keyframes shakePlayer {
+    0%, 100% { transform: rotate(90deg) translateY(0); }
+    25% { transform: rotate(90deg) translateY(-10px); }
+    50% { transform: rotate(90deg) translateY(10px); }
+    75% { transform: rotate(90deg) translateY(-10px); }
+}
+
+@keyframes shakeComputer {
+    0%, 100% { transform: rotate(-90deg) translateY(0); }
+    25% { transform: rotate(-90deg) translateY(-10px); }
+    50% { transform: rotate(-90deg) translateY(10px); }
+    75% { transform: rotate(-90deg) translateY(-10px); }
+}
+
+.hidden {
+    display: none;
+}
+
+.page {
+    text-align: center;
+    padding: 20px;
+}
+
+#startBtn, #restartBtn {
+    background: #444;
+    color: #fff;
+    border: 1px solid #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.3s ease;
+}
+
+#startBtn:hover, #restartBtn:hover {
+    background: #666;
+}
+
+.sound-btn {
+    margin-top: 15px;
+    background: #555;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.sound-btn:hover {
+    background: #777;
+}
